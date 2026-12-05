@@ -21,3 +21,42 @@ Content-Type: application/json
   "quality": 92,
   "checksum": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
 }
+
+###
+
+POST {{base}}/v1/actions/register-slot
+Content-Type: application/json
+
+{
+  "season": "Q1",
+  "slot": "slot-2100",
+  "query": "marsh",
+  "locale": "en-CA",
+  "fallback_locale": "fr",
+  "region": "CA",
+  "purpose": "screening",
+  "start": "2027-02-12",
+  "end": "2027-02-15"
+}
+
+###
+
+POST {{base}}/v1/actions/plan-slots
+Content-Type: application/json
+
+{"season": "Q1"}
+
+###
+
+POST {{base}}/v1/actions/claim-slot
+Content-Type: application/json
+Idempotency-Key: booking-Q1-slot-2100
+
+{"season": "Q1", "slot": "slot-2100", "expected_plan": 1}
+
+###
+
+POST {{base}}/v1/actions/read-booking
+Content-Type: application/json
+
+{"season": "Q1"}

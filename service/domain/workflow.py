@@ -1,9 +1,9 @@
 """Caption archivist operations and delivery checkpoints."""
-from . import catalog, languages, retrieval, rights
+from . import booking, catalog, languages, retrieval, rights
 
 
 def configure(db):
-    for definition in catalog.DDL + rights.DDL + languages.DDL:
+    for definition in catalog.DDL + rights.DDL + languages.DDL + booking.DDL:
         db.execute(definition)
     db.execute(
         """CREATE TABLE IF NOT EXISTS clearance(
@@ -149,4 +149,10 @@ ACTIONS = {
     "eligible-languages": retrieval.matching_languages, "reserve-delivery": reserve_delivery,
     "verify-delivery": verify_delivery, "revocation-report": revoke_report,
     "expiry-report": expiry_report, "authorized-count": retrieval.authorized_count,
+    "register-slot": booking.register_slot, "plan-slots": booking.plan_slots,
+    "claim-slot": booking.claim_slot, "release-slot": booking.release_slot,
+    "read-booking": booking.read_booking,
 }
+
+# Claims carry a credential: idempotent retries must never mint a second voucher.
+REPLAY_ACTIONS = ("claim-slot",)
